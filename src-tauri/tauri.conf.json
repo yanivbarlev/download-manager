@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "Download Manager",
-  "version": "1.0.0",
+  "version": "1.0.3",
   "identifier": "com.downloadmanager.app",
   "build": {
     "frontendDist": "../src"
@@ -54,7 +54,7 @@
         "template": null,
         "headerImage": null,
         "sidebarImage": null,
-        "installerHooks": null
+        "installerHooks": "nsis/installer.nsh"
       }
     },
     "macOS": {

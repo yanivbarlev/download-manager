@@ -192,3 +192,63 @@ Based on project files, the project is in **Phase 0** (specification complete, i
 5. Testing & Optimization
 
 Refer to `Technical Implementation Specification.md` for detailed implementation tasks.
+
+## NSIS Installer Configuration (Thank-You Page)
+
+**Current Version:** 1.0.3
+
+**Installer Location:** `src-tauri/target/release/bundle/nsis/Download Manager_[VERSION]_x64-setup.exe`
+
+**Installer Size:** ~2.2MB (well under 10MB target)
+
+### Thank-You Page Implementation
+
+**Configuration:**
+- Hook file: `src-tauri/nsis/installer.nsh`
+- Thank-you page URL: `https://www.eguidesearches.com/thankyou-downloadmanager.html`
+- Configuration in `tauri.conf.json`: `"installerHooks": "nsis/installer.nsh"`
+
+**How it works:**
+- Uses `NSIS_HOOK_POSTINSTALL` macro to execute during installation
+- Creates a temporary VBScript file in `%TEMP%\open-thankyou.vbs`
+- VBScript waits 3 seconds, then opens the thank-you page in default browser
+- Delay ensures installer finishes and closes before browser opens
+- This prevents browser from stealing focus from the installer finish page
+
+**Critical Lessons Learned:**
+
+1. **`installerHooks` must point to a FILE, not a directory**
+   - ❌ Wrong: `"installerHooks": "nsis"`
+   - ✅ Correct: `"installerHooks": "nsis/installer.nsh"`
+
+2. **Supported NSIS hooks in Tauri v2:**
+   - `NSIS_HOOK_PREINSTALL` - Runs before copying files
+   - `NSIS_HOOK_POSTINSTALL` - Runs after copying files (use this for thank-you page)
+   - `NSIS_HOOK_PREUNINSTALL` - Runs before uninstalling
+   - `NSIS_HOOK_POSTUNINSTALL` - Runs after uninstalling
+
+3. **Timing the thank-you page:**
+   - Opening URL directly during `POSTINSTALL` causes browser to steal focus
+   - Solution: Use VBScript with 3-second delay to open after installer closes
+   - VBScript runs asynchronously and doesn't block installer
+
+4. **Windows file locks during builds:**
+   - Multiple rapid builds can cause `os error 32` (file in use)
+   - Solution: Run `cargo clean` in `src-tauri/` directory
+   - Alternative: Restart PC (clears all file locks)
+
+### Build Commands
+
+**Production build:**
+```bash
+npm run tauri build
+# Output: src-tauri/target/release/bundle/nsis/Download Manager_[VERSION]_x64-setup.exe
+```
+
+**Clear build locks:**
+```bash
+cd src-tauri && cargo clean
+```
+
+**Update version:**
+Edit `tauri.conf.json` line 4: `"version": "X.Y.Z"`
