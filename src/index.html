@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="styles.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Download Manager</title>
+    <script type="module" src="/main.js" defer></script>
+  </head>
+
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <h1>Download Manager</h1>
+      <button id="add-download-btn" class="btn-primary">+ Add Download</button>
+    </header>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab active" data-tab="active">Active Downloads</button>
+      <button class="tab" data-tab="completed">Completed</button>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Active Downloads Tab -->
+      <div id="active-tab" class="tab-content active">
+        <div id="active-downloads" class="downloads-list">
+          <!-- Downloads will be inserted here -->
+        </div>
+        <div id="active-empty" class="empty-state">
+          <p>No active downloads</p>
+          <p class="empty-hint">Click "Add Download" to get started</p>
+        </div>
+      </div>
+
+      <!-- Completed Downloads Tab -->
+      <div id="completed-tab" class="tab-content">
+        <div id="completed-downloads" class="downloads-list">
+          <!-- Completed downloads will be inserted here -->
+        </div>
+        <div id="completed-empty" class="empty-state">
+          <p>No completed downloads</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- Add Download Modal -->
+    <div id="add-modal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Add Download</h2>
+          <button class="close-btn" id="close-modal">&times;</button>
+        </div>
+        <form id="add-download-form">
+          <div class="form-group">
+            <label for="url-input">Download URL</label>
+            <input
+              type="url"
+              id="url-input"
+              placeholder="https://example.com/file.zip"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="filename-input">Filename (optional)</label>
+            <input
+              type="text"
+              id="filename-input"
+              placeholder="Auto-detect from URL"
+            />
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn-secondary" id="cancel-btn">Cancel</button>
+            <button type="submit" class="btn-primary">Add Download</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Download Item Template -->
+    <template id="download-template">
+      <div class="download-item" data-id="">
+        <div class="download-header">
+          <div class="download-info">
+            <h3 class="download-filename">filename.zip</h3>
+            <p class="download-url">https://example.com/file.zip</p>
+          </div>
+          <div class="download-controls">
+            <button class="icon-btn start-btn" title="Start">▶</button>
+            <button class="icon-btn pause-btn" title="Pause" style="display: none;">⏸</button>
+            <button class="icon-btn resume-btn" title="Resume" style="display: none;">▶</button>
+            <button class="icon-btn cancel-btn" title="Cancel">⏹</button>
+            <button class="icon-btn delete-btn" title="Delete">🗑</button>
+            <button class="icon-btn open-btn" title="Open File Location" style="display: none;">📁</button>
+          </div>
+        </div>
+        <div class="download-progress">
+          <div class="progress-bar">
+            <div class="progress-fill"></div>
+          </div>
+          <div class="progress-info">
+            <span class="progress-text">0%</span>
+            <span class="size-text">0 MB / 0 MB</span>
+            <span class="speed-text">0 KB/s</span>
+            <span class="eta-text">--</span>
+          </div>
+        </div>
+        <div class="download-status">
+          <span class="status-badge">Pending</span>
+          <span class="error-message" style="display: none;"></span>
+        </div>
+      </div>
+    </template>
+  </body>
+</html>

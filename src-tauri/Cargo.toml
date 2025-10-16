@@ -1,0 +1,40 @@
+[package]
+name = "download-manager"
+version = "1.0.0"
+description = "Lightweight Desktop Download Manager"
+authors = ["Download Manager Team"]
+edition = "2021"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+# The `_lib` suffix may seem redundant but it is necessary
+# to make the lib name unique and wouldn't conflict with the bin name.
+# This seems to be only an issue on Windows, see https://github.com/rust-lang/cargo/issues/8519
+name = "download_manager_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+serde = { version = "1", features = ["derive"], default-features = false }
+serde_json = { version = "1", default-features = false }
+tokio = { version = "1.35", features = ["rt-multi-thread", "fs", "io-util", "sync", "time"], default-features = false }
+reqwest = { version = "0.12", features = ["stream", "rustls-tls"], default-features = false }
+rusqlite = { version = "0.32", features = ["bundled"], default-features = false }
+futures = { version = "0.3", features = ["std"], default-features = false }
+uuid = { version = "1.6", features = ["v4", "serde"], default-features = false }
+chrono = { version = "0.4", features = ["serde", "clock"], default-features = false }
+dirs = { version = "6.0", default-features = false }
+
+# Optimize for size in release builds
+[profile.release]
+opt-level = "z"        # Optimize for size
+lto = true             # Link-time optimization
+codegen-units = 1      # Better optimization
+strip = true           # Strip symbols
+panic = "abort"        # Smaller panic handler
+
